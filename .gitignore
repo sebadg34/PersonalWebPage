@@ -1,0 +1,11 @@
+.nuxt
+.output
+.cache
+node_modules
+.npm-cache
+.pnpm-store
+.turbo
+.DS_Store
+dist
+.vscode
+.idea
