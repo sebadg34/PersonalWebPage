@@ -31,6 +31,6 @@ export default defineNuxtConfig({
   },
   modules: ["@pinia/nuxt"],
   nitro: {
-    preset: "node-server"
+    preset: process.env.VERCEL ? "vercel" : "node-server"
   }
 });
