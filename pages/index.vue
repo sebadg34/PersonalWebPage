@@ -28,7 +28,6 @@ const solutions = [
         </p>
         <div class="hero-actions">
           <NuxtLink class="btn" to="/about">Conocer Oniova</NuxtLink>
-          <NuxtLink class="btn secondary" to="/admin">Panel interno</NuxtLink>
         </div>
       </div>
 
@@ -57,7 +56,6 @@ const solutions = [
   <section>
     <div class="section-head">
       <h2>Publicaciones recientes</h2>
-      <NuxtLink to="/admin" class="pill">Gestionar</NuxtLink>
     </div>
 
     <div class="grid">
