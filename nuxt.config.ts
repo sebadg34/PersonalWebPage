@@ -3,15 +3,18 @@ export default defineNuxtConfig({
   srcDir: ".",
   app: {
     head: {
-      title: "Personal Web",
+      title: "Oniova",
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { name: "description", content: "Portfolio personal y panel de noticias" }
+        { name: "description", content: "Oniova: soluciones e innovación para empresas del área tech" }
       ],
       link: [
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
-        { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" }
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+        }
       ]
     }
   },
@@ -20,8 +23,11 @@ export default defineNuxtConfig({
     strict: true
   },
   runtimeConfig: {
-    // Define la contraseña del admin vía variable de entorno NUXT_ADMIN_PASSWORD
-    adminPassword: process.env.NUXT_ADMIN_PASSWORD || "changeme"
+    public: {
+      // Demo local: credenciales usadas por login de frontend.
+      adminUsername: process.env.NUXT_ADMIN_USERNAME || "admin",
+      adminPassword: process.env.NUXT_ADMIN_PASSWORD || "changeme"
+    }
   },
   modules: ["@pinia/nuxt"],
   nitro: {

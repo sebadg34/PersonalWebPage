@@ -1,35 +1,68 @@
 <script setup lang="ts">
 const { posts: featuredPosts } = usePosts();
+
+const solutions = [
+  {
+    title: "Arquitectura de productos digitales",
+    description: "Diseño técnico y funcional para plataformas web escalables orientadas a negocio."
+  },
+  {
+    title: "Automatización y eficiencia operativa",
+    description: "Integraciones y flujos inteligentes para reducir tareas manuales y tiempos de entrega."
+  },
+  {
+    title: "Evolución continua",
+    description: "Mejora de sistemas existentes con enfoque en experiencia, rendimiento y mantenibilidad."
+  }
+];
 </script>
 
 <template>
   <section class="hero card">
-    <div class="hero-content">
-      <p class="pill">Hola 👋</p>
-      <h1 style="margin:12px 0 10px; font-size:42px; line-height:1.05;">
-        Construyamos algo <span style="color:var(--accent-2);">bonito</span> y <span style="color:var(--accent);">rápido</span>.
-      </h1>
-      <p style="max-width:620px; color:var(--muted);">
-        Portfolio personal con un panel para publicar noticias. Nuxt 3 + estilo oscuro geométrico.
-      </p>
-      <div style="display:flex; gap:12px; margin-top:18px;">
-        <NuxtLink class="btn" to="/admin">Ir al panel</NuxtLink>
-        <NuxtLink class="btn secondary" to="/about">Sobre mí</NuxtLink>
+    <div class="hero-layout">
+      <div>
+        <span class="pill pill-warm">Oniova</span>
+        <h1>Soluciones e innovación para empresas del área tech</h1>
+        <p>
+          Construimos productos digitales con enfoque en impacto real, velocidad de implementación y calidad técnica.
+        </p>
+        <div class="hero-actions">
+          <NuxtLink class="btn" to="/about">Conocer Oniova</NuxtLink>
+          <NuxtLink class="btn secondary" to="/admin">Panel interno</NuxtLink>
+        </div>
       </div>
-      <div class="shape-grid">
-        <div v-for="n in 8" :key="n" class="shape" />
+
+      <div class="abstract-scene" aria-hidden="true">
+        <span class="shape shape-a" />
+        <span class="shape shape-b" />
+        <span class="shape shape-c" />
+        <span class="shape shape-d" />
       </div>
     </div>
   </section>
 
-  <section style="margin-top:32px;">
-    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-      <h2 style="margin:0;">Últimas notas</h2>
+  <section class="card">
+    <div class="section-head">
+      <h2>Qué hacemos en Oniova</h2>
+    </div>
+
+    <div class="solutions-grid">
+      <article v-for="item in solutions" :key="item.title" class="solution-card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Publicaciones recientes</h2>
       <NuxtLink to="/admin" class="pill">Gestionar</NuxtLink>
     </div>
+
     <div class="grid">
       <PostCard v-for="post in featuredPosts" :key="post.id" :post="post" />
-      <p v-if="!featuredPosts.length" style="color:var(--muted);">Aún no hay publicaciones.</p>
+      <p v-if="!featuredPosts.length" class="muted">Aún no hay publicaciones.</p>
     </div>
   </section>
 </template>

@@ -12,9 +12,14 @@ const form = reactive<Omit<Post, "id" | "createdAt">>({
   links: []
 });
 
+const credentials = reactive({
+  username: "",
+  password: ""
+});
+
 const editingId = ref<string | null>(null);
-const passwordInput = ref("");
-const error = ref("");
+const loginError = ref("");
+const formError = ref("");
 
 const resetForm = () => {
   form.title = "";
@@ -26,14 +31,19 @@ const resetForm = () => {
 };
 
 const submit = () => {
-  if (!form.title || !form.description) return (error.value = "Título y descripción son obligatorios");
+  if (!form.title || !form.description) {
+    formError.value = "Título y descripción son obligatorios.";
+    return;
+  }
+
   if (editingId.value) {
     update(editingId.value, { ...form });
   } else {
     add({ ...form });
   }
+
   resetForm();
-  error.value = "";
+  formError.value = "";
 };
 
 const editPost = (post: Post) => {
@@ -51,87 +61,113 @@ const addLink = () => form.links.push({ label: "", url: "" });
 const removeLink = (i: number) => form.links.splice(i, 1);
 
 const attemptLogin = () => {
-  const ok = login(passwordInput.value);
+  const ok = login(credentials.username, credentials.password);
+
   if (!ok) {
-    error.value = "Contraseña incorrecta";
-  } else {
-    error.value = "";
+    loginError.value = "Usuario o contraseña incorrectos.";
+    return;
   }
-  passwordInput.value = "";
+
+  loginError.value = "";
+  credentials.password = "";
+};
+
+const doLogout = () => {
+  logout();
+  credentials.password = "";
+  loginError.value = "";
 };
 </script>
 
 <template>
-  <section class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+  <section class="card admin-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
       <div>
-        <p class="pill">Panel Admin</p>
-        <h1 style="margin:6px 0;">Publicaciones</h1>
-        <p style="color:var(--muted); margin:0;">Crear, editar y borrar entradas.</p>
+        <span class="pill">Administración</span>
+        <h1>Gestión de publicaciones</h1>
+        <p class="muted">Crea, edita y elimina contenido del portal.</p>
       </div>
-      <button v-if="isAuthenticated" class="btn secondary" @click="logout">Salir</button>
+      <button v-if="isAuthenticated" class="btn secondary" @click="doLogout">Cerrar sesión</button>
     </div>
 
-    <div v-if="!isAuthenticated" style="margin-top:20px; max-width:360px;">
-      <label>Contraseña</label>
-      <input v-model="passwordInput" type="password" placeholder="Ingresa la contraseña" />
-      <button class="btn" style="margin-top:10px;" @click="attemptLogin">Ingresar</button>
-      <p v-if="error" style="color:#ffb3b3;">{{ error }}</p>
-      <p style="color:var(--muted); margin-top:8px; font-size:13px;">
-        Configura la variable de entorno NUXT_ADMIN_PASSWORD para definir la clave.
+    <div v-if="!isAuthenticated" class="login-panel">
+      <form @submit.prevent="attemptLogin">
+        <div>
+          <label for="admin-username">Nombre de usuario</label>
+          <input id="admin-username" v-model="credentials.username" type="text" placeholder="admin" autocomplete="username" />
+        </div>
+
+        <div>
+          <label for="admin-password">Contraseña</label>
+          <input id="admin-password" v-model="credentials.password" type="password" placeholder="********" autocomplete="current-password" />
+        </div>
+
+        <button class="btn" type="submit">Ingresar</button>
+      </form>
+
+      <p v-if="loginError" class="error-text">{{ loginError }}</p>
+      <p class="muted" style="margin-top:10px; font-size:0.9rem;">
+        Configura <code>NUXT_ADMIN_USERNAME</code> y <code>NUXT_ADMIN_PASSWORD</code> en tu archivo <code>.env</code>.
       </p>
     </div>
 
-    <div v-else style="display:grid; grid-template-columns:1.1fr 1fr; gap:18px; margin-top:20px;">
-      <div class="card" style="margin:0;">
-        <h3 style="margin-top:0;">Nueva entrada</h3>
-        <div style="display:grid; gap:10px;">
+    <div v-else class="admin-grid">
+      <div class="card">
+        <h3 style="margin-top:0;">{{ editingId ? "Editar entrada" : "Nueva entrada" }}</h3>
+
+        <div class="form-grid">
           <div>
             <label>Título</label>
             <input v-model="form.title" placeholder="Título" />
           </div>
+
           <div>
             <label>Descripción</label>
-            <textarea v-model="form.description" rows="3" placeholder="Descripción"></textarea>
+            <textarea v-model="form.description" rows="4" placeholder="Descripción"></textarea>
           </div>
-          <div class="logo-upload">
-            <div style="flex:1;">
+
+          <div class="inline-fields">
+            <div>
               <label>Imagen principal (URL)</label>
               <input v-model="form.image" placeholder="https://..." />
             </div>
-            <div style="flex:1;">
+            <div>
               <label>Logo (URL)</label>
               <input v-model="form.logo" placeholder="https://..." />
             </div>
           </div>
+
           <div>
             <label>Links</label>
-            <div v-for="(link, i) in form.links" :key="i" style="display:flex; gap:8px; margin-top:6px;">
+            <div v-for="(link, i) in form.links" :key="i" class="link-row">
               <input v-model="link.label" placeholder="Etiqueta" />
               <input v-model="link.url" placeholder="https://..." />
-              <button class="btn secondary" type="button" @click="removeLink(i)">X</button>
+              <button class="btn secondary" type="button" @click="removeLink(i)">Quitar</button>
             </div>
-            <button class="btn secondary" type="button" style="margin-top:6px;" @click="addLink">Agregar link</button>
+            <button class="btn secondary" type="button" style="margin-top:8px;" @click="addLink">Agregar link</button>
           </div>
-          <div style="display:flex; gap:8px; align-items:center;">
+
+          <div class="form-actions">
             <button class="btn" type="button" @click="submit">{{ editingId ? "Actualizar" : "Publicar" }}</button>
             <button v-if="editingId" class="btn secondary" type="button" @click="resetForm">Cancelar edición</button>
-            <p v-if="error" style="color:#ffb3b3; margin:0 0 0 6px;">{{ error }}</p>
           </div>
+          <p v-if="formError" class="error-text">{{ formError }}</p>
         </div>
       </div>
 
-      <div class="card" style="margin:0;">
-        <h3 style="margin-top:0;">Tus posts</h3>
-        <div v-if="!posts.length" style="color:var(--muted);">No hay registros.</div>
-        <div v-else style="display:flex; flex-direction:column; gap:12px;">
-          <div v-for="post in posts" :key="post.id" class="card" style="margin:0; padding:14px; background:rgba(255,255,255,0.02);">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+      <div class="card">
+        <h3 style="margin-top:0;">Publicaciones registradas</h3>
+
+        <div v-if="!posts.length" class="muted">No hay registros.</div>
+
+        <div v-else class="post-list">
+          <div v-for="post in posts" :key="post.id" class="post-list-item">
+            <div class="post-list-head">
               <div>
-                <h4 style="margin:0;">{{ post.title }}</h4>
-                <p style="margin:0; color:var(--muted); font-size:14px;">{{ post.description }}</p>
+                <h4 style="margin:0 0 4px;">{{ post.title }}</h4>
+                <p class="muted" style="margin:0; font-size:0.92rem;">{{ post.description }}</p>
               </div>
-              <div style="display:flex; gap:8px;">
+              <div class="item-actions">
                 <button class="btn secondary" type="button" @click="editPost(post)">Editar</button>
                 <button class="btn secondary" type="button" @click="remove(post.id)">Borrar</button>
               </div>

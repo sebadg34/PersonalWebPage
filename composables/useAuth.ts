@@ -3,14 +3,20 @@ export const useAuth = () => {
     loggedIn: false
   }));
 
-  const login = (password: string) => {
+  const login = (username: string, password: string) => {
     const config = useRuntimeConfig();
-    if (!password) return false;
-    const ok = password === config.adminPassword;
+    if (!username || !password) return false;
+
+    const expectedUsername = config.public.adminUsername;
+    const expectedPassword = config.public.adminPassword;
+
+    const ok = username.trim() === expectedUsername && password === expectedPassword;
     state.value.loggedIn = ok;
+
     if (process.client) {
       localStorage.setItem("admin-auth", ok ? "1" : "0");
     }
+
     return ok;
   };
 

@@ -1,21 +1,41 @@
 <script setup lang="ts">
 const profile = reactive({
-  name: "Tu nombre",
-  role: "Desarrollador .NET + Vue",
-  bio: "Breve descripción de quién eres, qué construyes y qué te motiva.",
-  highlights: ["ASP.NET Core", "Vue 3 / Nuxt", "Arquitectura limpia", "DevOps básico"]
+  company: "Oniova",
+  mission:
+    "Impulsamos soluciones tecnológicas que combinan innovación, claridad operativa y ejecución robusta para empresas en crecimiento.",
+  founder: "Sebastián Delgado G.",
+  role: "Dueño, Programador y Fundador",
+  highlights: ["Estrategia digital", "Desarrollo de software", "Innovación aplicada", "Entrega orientada a resultados"]
 });
 </script>
 
 <template>
-  <section class="card">
-    <p class="pill">About</p>
-    <h1 style="margin:10px 0;">{{ profile.name }}</h1>
-    <p style="color:var(--muted); margin:0 0 12px;">{{ profile.role }}</p>
-    <p style="max-width:720px; color:var(--text); line-height:1.6;">{{ profile.bio }}</p>
+  <section class="about-layout">
+    <article class="card about-main">
+      <span class="pill pill-lime">Sobre {{ profile.company }}</span>
+      <h1>{{ profile.company }}: soluciones e innovación tech</h1>
+      <p class="muted" style="max-width: 760px; line-height: 1.65;">
+        {{ profile.mission }}
+      </p>
 
-    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-      <span v-for="item in profile.highlights" :key="item" class="pill">{{ item }}</span>
-    </div>
+      <div class="about-tags">
+        <span v-for="item in profile.highlights" :key="item" class="pill">{{ item }}</span>
+      </div>
+
+      <div class="about-geometry" aria-hidden="true">
+        <span class="geo geo-1" />
+        <span class="geo geo-2" />
+        <span class="geo geo-3" />
+      </div>
+    </article>
+
+    <aside class="card founder-card">
+      <span class="pill">Founder</span>
+      <h2>{{ profile.founder }}</h2>
+      <p class="muted">{{ profile.role }}</p>
+      <p>
+        Lidero Oniova con un enfoque técnico y de producto, conectando visión de negocio con implementaciones de software sostenibles.
+      </p>
+    </aside>
   </section>
 </template>
