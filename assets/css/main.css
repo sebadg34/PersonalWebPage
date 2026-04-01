@@ -62,30 +62,59 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 22px;
   margin-bottom: 24px;
-  padding: 14px 16px;
+  padding: 18px 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: rgba(255, 250, 240, 0.95);
   box-shadow: 0 10px 24px rgba(125, 87, 33, 0.09);
 }
 
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo-shell {
+  width: 110px;
+  height: 110px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid #e8d6b8;
+  background: #fff8ea;
+  box-shadow: 0 8px 18px rgba(125, 87, 33, 0.16);
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.15);
+}
+
 .brand-wrap {
   display: inline-flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .brand-name {
-  font-size: 1.35rem;
+  font-size: clamp(1.8rem, 2.4vw, 2.35rem);
+  line-height: 1;
   font-weight: 800;
   color: #3f2410;
 }
 
 .brand-sub {
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: #8a704d;
   font-weight: 700;
@@ -327,6 +356,19 @@ label {
   font-size: 0.93rem;
 }
 
+.empty-state {
+  text-align: center;
+}
+
+.empty-state h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
 .post-card {
   display: flex;
   flex-direction: column;
@@ -541,6 +583,25 @@ label {
   .topbar {
     flex-direction: column;
     align-items: flex-start;
+    padding: 16px;
+  }
+
+  .brand-link {
+    gap: 10px;
+  }
+
+  .brand-logo-shell {
+    width: 86px;
+    height: 86px;
+  }
+
+  .brand-name {
+    font-size: 1.8rem;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    letter-spacing: 0.09em;
   }
 
   .inline-fields {

@@ -2,17 +2,7 @@ import type { Post } from "~/types";
 
 const STORAGE_KEY = "nuxt-personal-posts";
 
-const defaultPosts: Post[] = [
-  {
-    id: "welcome",
-    title: "Bienvenido a tu panel",
-    description: "Crea, edita y publica noticias rápidas. Todo se guarda en localStorage en esta demo.",
-    image: "",
-    logo: "",
-    links: [],
-    createdAt: new Date().toISOString()
-  }
-];
+const defaultPosts: Post[] = [];
 
 export const usePosts = () => {
   const posts = useState<Post[]>("posts", () => [...defaultPosts]);
@@ -22,7 +12,8 @@ export const usePosts = () => {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       try {
-        posts.value = JSON.parse(raw) as Post[];
+        const parsed = JSON.parse(raw) as Post[];
+        posts.value = parsed.filter((post) => post.id !== "welcome");
       } catch (e) {
         console.warn("No se pudo leer posts del storage", e);
       }

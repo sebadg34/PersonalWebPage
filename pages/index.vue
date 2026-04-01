@@ -21,7 +21,6 @@ const solutions = [
   <section class="hero card">
     <div class="hero-layout">
       <div>
-        <span class="pill pill-warm">Oniova</span>
         <h1>Soluciones e innovación para empresas del área tech</h1>
         <p>
           Construimos productos digitales con enfoque en impacto real, velocidad de implementación y calidad técnica.
@@ -58,9 +57,13 @@ const solutions = [
       <h2>Publicaciones recientes</h2>
     </div>
 
-    <div class="grid">
+    <div v-if="featuredPosts.length" class="grid">
       <PostCard v-for="post in featuredPosts" :key="post.id" :post="post" />
-      <p v-if="!featuredPosts.length" class="muted">Aún no hay publicaciones.</p>
     </div>
+
+    <article v-else class="card empty-state">
+      <h3>Sin novedades por el momento</h3>
+      <p class="muted">No hay publicaciones recientes disponibles. Pronto compartiremos nuevo contenido.</p>
+    </article>
   </section>
 </template>
